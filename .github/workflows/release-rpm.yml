@@ -29,7 +29,7 @@ jobs:
           git archive --prefix=deb2rpm-$VERSION/ -o ~/rpmbuild/SOURCES/deb2rpm-$VERSION.tar.gz HEAD
           rpmbuild -bb packaging/deb2rpm.spec
           mkdir -p dist
-          cp ~/rpmbuild/RPMS/*/*.rpm dist/
+          cp ~/rpmbuild/RPMS/*/deb2rpm-[0-9]*.rpm dist/
           ls -l dist
 
       - name: Check it installs
@@ -51,7 +51,7 @@ jobs:
             **Install on Fedora (x86_64):**
 
             ```sh
-            sudo dnf install ./deb2rpm-*.x86_64.rpm
+            sudo dnf install ./deb2rpm-[0-9]*.x86_64.rpm
             ```
 
             Then open **DEB to RPM Converter** from the applications menu, or open a `.deb` with it from the file manager.

@@ -11,7 +11,7 @@ A small program that turns a Debian/Ubuntu package (`.deb`) into one for Fedora 
 Download the `.rpm` from the [latest release](https://github.com/cp1975-byte/deb2rpm/releases/latest) and install it:
 
 ```sh
-sudo dnf install ./deb2rpm-*.x86_64.rpm
+sudo dnf install ./deb2rpm-[0-9]*.x86_64.rpm
 ```
 
 Then open **DEB to RPM Converter** from the applications menu. You can also open a `.deb` with it from the file manager.
