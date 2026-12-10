@@ -1,0 +1,11 @@
+# Build output
+/target
+/shots
+# Packages never go in the repository: they hold other people's software
+/dist
+*.rpm
+*.deb
+*.jar
+# Notes about one particular package
+/MECHANICS.md
+/mechanics.json
