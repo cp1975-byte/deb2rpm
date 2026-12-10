@@ -16,7 +16,7 @@ sudo dnf install ./deb2rpm-*.x86_64.rpm
 
 Then open **DEB to RPM Converter** from the applications menu. You can also open a `.deb` with it from the file manager.
 
-The package is for Fedora 40 or newer, on x86_64.
+The package is for Fedora 43 or newer, on x86_64.
 
 ## Build
 

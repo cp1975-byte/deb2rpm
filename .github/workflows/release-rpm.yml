@@ -1,0 +1,60 @@
+name: Build RPM
+
+# Pushing a tag such as v0.1.0 builds the .rpm on Fedora and attaches it
+# to a GitHub Release with the same name. "Run workflow" in the Actions tab
+# builds it too, as a downloadable artifact, without a release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rpm:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:43
+    steps:
+      - name: Install build tools
+        run: dnf install -y --setopt=install_weak_deps=False git rpm-build rpmdevtools cargo rust gcc desktop-file-utils
+
+      - uses: actions/checkout@v4
+
+      - name: Build the .rpm
+        run: |
+          VERSION=$(sed -n 's/^Version: *//p' packaging/deb2rpm.spec)
+          rpmdev-setuptree
+          git config --global --add safe.directory "$PWD"
+          git archive --prefix=deb2rpm-$VERSION/ -o ~/rpmbuild/SOURCES/deb2rpm-$VERSION.tar.gz HEAD
+          rpmbuild -bb packaging/deb2rpm.spec
+          mkdir -p dist
+          cp ~/rpmbuild/RPMS/*/*.rpm dist/
+          ls -l dist
+
+      - name: Check it installs
+        run: |
+          dnf install -y ./dist/*.rpm
+          deb2rpm --convert 2>&1 | grep -q Usage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb2rpm-rpm
+          path: dist/*.rpm
+
+      - name: Publish to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.rpm
+          body: |
+            **Install on Fedora (x86_64):**
+
+            ```sh
+            sudo dnf install ./deb2rpm-*.x86_64.rpm
+            ```
+
+            Then open **DEB to RPM Converter** from the applications menu, or open a `.deb` with it from the file manager.
+            The command-line mode still works: `deb2rpm --convert package.deb output-folder`.
+
+            The package isn't signed.
