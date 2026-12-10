@@ -6,12 +6,33 @@ A small program that turns a Debian/Ubuntu package (`.deb`) into one for Fedora 
 - Examines the programs inside and asks Fedora for the libraries they need.
 - Checks the `.rpm`'s checksums at the end.
 
+## Install on Fedora
+
+Download the `.rpm` from the [latest release](https://github.com/cp1975-byte/deb2rpm/releases/latest) and install it:
+
+```sh
+sudo dnf install ./deb2rpm-*.x86_64.rpm
+```
+
+Then open **DEB to RPM Converter** from the applications menu. You can also open a `.deb` with it from the file manager.
+
+The package is for Fedora 40 or newer, on x86_64.
+
 ## Build
 
 You need [Rust](https://rustup.rs).
 
 ```sh
 cargo build --release
+```
+
+To make the `.rpm` yourself, on Fedora:
+
+```sh
+sudo dnf install rpm-build cargo rust gcc desktop-file-utils
+mkdir -p ~/rpmbuild/SOURCES
+git archive --prefix=deb2rpm-0.1.0/ -o ~/rpmbuild/SOURCES/deb2rpm-0.1.0.tar.gz HEAD
+rpmbuild -bb packaging/deb2rpm.spec
 ```
 
 ## Use

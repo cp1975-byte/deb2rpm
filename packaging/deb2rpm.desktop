@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=DEB to RPM Converter
+Name[pt]=Conversor DEB para RPM
+Comment=Turn a Debian/Ubuntu package into one for Fedora
+Comment[pt]=Converte um pacote Debian/Ubuntu num pacote para Fedora
+Exec=deb2rpm %f
+Icon=deb2rpm
+Terminal=false
+Categories=Utility;PackageManager;
+MimeType=application/vnd.debian.binary-package;application/x-deb;
+Keywords=deb;rpm;package;convert;fedora;
+StartupWMClass=deb2rpm
