@@ -360,6 +360,8 @@ fn main() {
 
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("DEB to RPM Converter")
+        // Matches deb2rpm.desktop, so the desktop shows the right name and icon.
+        .with_app_id("deb2rpm")
         .with_inner_size([760.0, 640.0])
         .with_min_inner_size([560.0, 420.0]);
     if screenshot.is_some() {
